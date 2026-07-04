@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do App – Task 04</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ── HEADER ── -->
+    <div class="header">
+      <div class="header-left">
+        <span class="header-icon">📝</span>
+        <div>
+          <h1>My Tasks</h1>
+          <p class="header-sub" id="headerSub">0 tasks today</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat">
+          <span id="statTotal">0</span>
+          <label>Total</label>
+        </div>
+        <div class="stat">
+          <span id="statDone">0</span>
+          <label>Done</label>
+        </div>
+        <div class="stat">
+          <span id="statPending">0</span>
+          <label>Pending</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ADD TASK FORM ── -->
+    <div class="add-card">
+      <h2>Add New Task</h2>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Task Title *</label>
+          <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="120" />
+        </div>
+        <div class="form-group full">
+          <label>Description (optional)</label>
+          <textarea id="taskDesc" placeholder="Add more details..." rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label>📅 Due Date</label>
+          <input type="date" id="taskDate" />
+        </div>
+        <div class="form-group">
+          <label>⏰ Due Time</label>
+          <input type="time" id="taskTime" />
+        </div>
+        <div class="form-group">
+          <label>🏷️ Category</label>
+          <select id="taskCategory">
+            <option value="general">General</option>
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="shopping">Shopping</option>
+            <option value="health">Health</option>
+            <option value="study">Study</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🚦 Priority</label>
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="addBtn">+ Add Task</button>
+    </div>
+
+    <!-- ── FILTERS & SEARCH ── -->
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search tasks..." />
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+        <button class="filter-btn" data-filter="high">🔴 High</button>
+        <button class="filter-btn" data-filter="overdue">⚠️ Overdue</button>
+      </div>
+    </div>
+
+    <!-- ── TASK LIST ── -->
+    <div class="task-list" id="taskList">
+      <div class="empty-state" id="emptyState">
+        <span>📋</span>
+        <p>No tasks yet. Add your first task above!</p>
+      </div>
+    </div>
+
+    <!-- ── BULK ACTIONS ── -->
+    <div class="bulk-actions hidden" id="bulkActions">
+      <button class="btn-bulk btn-clear-done" id="clearDoneBtn">🗑️ Clear Completed</button>
+      <button class="btn-bulk btn-clear-all"  id="clearAllBtn">⚠️ Clear All</button>
+    </div>
+
+  </div>
+
+  <!-- ── EDIT MODAL ── -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>✏️ Edit Task</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Task Title *</label>
+          <input type="text" id="editTitle" placeholder="Task title" maxlength="120" />
+        </div>
+        <div class="form-group full">
+          <label>Description</label>
+          <textarea id="editDesc" placeholder="Add more details..." rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label>📅 Due Date</label>
+          <input type="date" id="editDate" />
+        </div>
+        <div class="form-group">
+          <label>⏰ Due Time</label>
+          <input type="time" id="editTime" />
+        </div>
+        <div class="form-group">
+          <label>🏷️ Category</label>
+          <select id="editCategory">
+            <option value="general">General</option>
+            <option value="work">Work</option>
+            <option value="personal">Personal</option>
+            <option value="shopping">Shopping</option>
+            <option value="health">Health</option>
+            <option value="study">Study</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🚦 Priority</label>
+          <select id="editPriority">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary"   id="modalSave">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
